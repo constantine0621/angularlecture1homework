@@ -1,0 +1,55 @@
+body {
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.tablediv {
+  max-width: 800px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.grades {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  font-size: 16px;
+  text-align: left;
+}
+
+.grades th, 
+.grades td {
+  padding: 14px 20px;
+}
+
+
+.grades thead {
+  background-color: #cbd5e1;
+}
+
+.grades thead th {
+  font-weight: 600;
+}
+
+.grades tbody tr:nth-child(even) {
+  background-color: #f1f5f9;
+}
+
+.grades tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.grades tbody tr:hover {
+  background-color: #e2e8f0;
+  cursor: pointer;
+}
+
+.grades tfoot {
+  background-color: #cbd5e1;
+  font-weight: bold;
+}
+
+.avg, .total-avg {
+  font-weight: 600;
+}

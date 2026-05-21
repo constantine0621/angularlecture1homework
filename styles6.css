@@ -1,0 +1,67 @@
+.grid {
+    display: grid;
+
+    /* Create 4 equal columns so we can cleanly do a 1/4 and 3/4 split */
+    grid-template-columns: repeat(4, 1fr);
+
+    /* Let rows scale to fit their contents, but give header/footer minimum sizes */
+    grid-template-rows: auto 1fr auto;
+
+    min-height: 100vh;
+    gap: 15px;
+    padding: 15px;
+
+    /* --- THE DESKTOP VISUAL LAYOUT MAP ---
+     We repeat names across the columns to make elements stretch out wide. */
+    grid-template-areas:
+        "head    head    head    head"
+        /* Row 1: Header takes all 4 columns */
+        "sidebar main    main    main"
+        /* Row 2: Sidebar takes 1/4, Main takes 3/4 */
+        "foot    foot    foot    foot";
+    /* Row 3: Footer takes all 4 columns */
+}
+
+/* --- LINKING HTML ELEMENTS TO THE GRID AREAS --- */
+.header {
+    grid-area: head;
+    border: 1px solid #000000;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: #ffffff;
+    border: 1px solid #000000;
+}
+
+.main {
+    grid-area: main;
+    background-color: #ffffff;
+    border: 1px solid #000000;
+}
+
+.footer {
+    text-align: center;
+    grid-area: foot;
+    background-color: #334155;
+    color: white;
+}
+
+.header,
+.sidebar,
+.main,
+.footer {
+    padding: 25px;
+}
+
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+
+        grid-template-areas:
+            "head"
+            "sidebar"
+            "main"
+            "foot";
+    }
+}
